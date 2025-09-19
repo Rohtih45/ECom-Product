@@ -1,0 +1,27 @@
+
+type ProductDto{
+product_id:ID
+name:String
+description:String
+title:String
+unit_price:String
+image:String
+active:String
+units_stock:String
+date_created:String
+last_updated:String
+productcatogery:ProductCategoryDto
+}
+
+type ProductCategoryDto{
+category_id:ID
+category_name:String
+}
+
+type Query{
+	getProductCategories: [ProductCategoryDto]
+	getProductCategoriesById(categoryId:ID!): [ProductDto]
+	getProductByName(name:String!): [ProductDto]
+	getProducts(productId:ID!): ProductDto
+}
+
